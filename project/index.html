@@ -1,0 +1,740 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+    <title>HEXA Photography - プロフェッショナルフォトグラファープラットフォーム</title>
+ 
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/components.css">
+    <link rel="stylesheet" href="styles/spots.css">
+    <link rel="stylesheet" href="styles/animations.css">
+    <link rel="stylesheet" href="styles/slider.css">
+<link rel="stylesheet" href="styles/pricing.css">
+<link rel="stylesheet" href="styles/services.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* カラースキームの更新 */
+        :root {
+            --primary: #6C63FF; /* 紫色に変更 */
+            --primary-dark: #554fd8;
+            --secondary: #FF6584; /* ピンク色に変更 */
+            --accent: #36D1DC; /* シアン */
+            --text-dark: #333333;
+            --text-light: #666666;
+            --light-bg: #f8f9ff;
+            --white: #ffffff;
+            --shadow: rgba(108, 99, 255, 0.1);
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+        }
+        
+        .btn-outline {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--primary);
+        }
+        
+        .section-badge {
+            background-color: rgba(108, 99, 255, 0.1);
+            color: var(--primary);
+        }
+        
+        .header {
+            background-color: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 2px 20px rgba(108, 99, 255, 0.1);
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary);
+        }
+        
+        .photographer-card:hover {
+            box-shadow: 0 10px 30px rgba(108, 99, 255, 0.2);
+        }
+        
+        .portfolio-item:hover .portfolio-overlay {
+            background: rgba(108, 99, 255, 0.85);
+        }
+    </style>
+</head>
+<body>
+    <!-- スライダーセクション -->
+    <section class="slider-section">
+        <div class="slider">
+            <div class="slide-track">
+                <!-- 6枚 -->
+                <div class="slide"><img src="photos/mt.avif" alt="山の風景"></div>
+                <div class="slide"><img src="photos/4.jpg" alt="風景写真"></div>
+                <div class="slide"><img src="photos/ccc.jpg" alt="都市風景"></div>
+                <div class="slide"><img src="photos/IMG_2229.jpeg" alt="夕景"></div>
+                <div class="slide"><img src="photos/IMG_2994.JPG" alt="自然"></div>
+                <div class="slide"><img src="photos/sakura.jpg" alt="桜"></div>
+
+                <!-- 無限ループのため複製 -->
+                <div class="slide"><img src="photos/mt.avif" alt="山の風景"></div>
+                <div class="slide"><img src="photos/4.jpg" alt="風景写真"></div>
+                <div class="slide"><img src="photos/ccc.jpg" alt="都市風景"></div>
+                <div class="slide"><img src="photos/IMG_2229.jpeg" alt="夕景"></div>
+                <div class="slide"><img src="photos/IMG_2994.JPG" alt="自然"></div>
+                <div class="slide"><img src="photos/sakura.jpg" alt="桜"></div>
+            </div>
+        </div>
+        
+        <!-- ヒーローコンテンツ（スライダーの上に表示） -->
+        <div class="hero-content-overlay">
+            <div class="container">
+                <div class="hero-content">
+                    <h1 class="hero-title">最高の写真家と<br>つながる</h1>
+                    <div class="hero-divider"></div>
+                    <p class="hero-description">
+                        6人のプロフェッショナルフォトグラファーがあなたの特別な瞬間を<br>
+                        美しい写真で永遠に残します
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="#photographers" class="btn btn-primary">写真家を見つける →</a>
+                        <a href="#spots-section" class="btn btn-outline">スポットを見る</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="scroll-indicator">
+                <div class="scroll-line"></div>
+                <div class="scroll-text">SCROLL</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ヘッダー -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+               <a href="index.html" class="logo">
+                    <div class="logo-icon">
+                        <img src="photos/fiki.png" alt="HEXA Photography Logo" style="width: 40px; height: 40px; border-radius: 8px;">
+                    </div>
+                    <div class="logo-text">HEXA Photography</div>
+                </a>
+                
+               <nav class="nav">
+    <a href="index.html#home" class="nav-link active">ホーム</a>
+    <a href="portfolio.html" class="nav-link">フォトギャラリー</a>
+    <a href="index.html#photographers" class="nav-link">写真家</a>
+    <a href="index.html#photography-plans" class="nav-link">料金プラン</a>
+    <a href="index.html#portfolio" class="nav-link">作品集</a>
+    <a href="index.html#booking" class="nav-link">予約</a>
+    <a href="index.html#spots-section" class="nav-link">スポット</a>
+    </nav>
+                
+                <button class="mobile-menu-btn">☰</button>
+            </div>
+        </div>
+    </header>
+
+
+
+
+    <!-- Services Section -->
+<section id="services" class="section services">
+  <div class="container">
+
+    <div class="section-header">
+      <div class="section-badge">Our Services</div>
+      <h2 class="section-title">撮影サービス</h2>
+      <div class="section-divider"></div>
+      <p class="section-description">
+        HEXA Photographyは、人生の大切な瞬間からビジネス用途まで、
+        幅広い撮影サービスを提供しています。
+      </p>
+    </div>
+
+    <!-- Service Item -->
+    <div class="service-item">
+      <img src="photos/ranjana.jpg" alt="Wedding Photography">
+      <div class="service-text">
+<a href="wedding.html">
+        <h3>Wedding Photography</h3>
+        <p>
+          結婚式は、人生の中で一生に一度の、かけがえのない特別な一日です。
+新郎新婦のこれまでの想い、家族が感じる喜びや感動、
+そして大切なゲストのあたたかな笑顔――。
+
+その一瞬一瞬を大切にしながら、作り込んだ写真ではなく、
+その場の空気や感情が伝わる自然な表情を丁寧に撮影します。
+見返したときに、当日の記憶や感動がよみがえるような、
+心に残る写真をお届けします。
+        </p>
+        <p class="service-meta">
+          準備撮影・挙式・披露宴・集合写真・ロマンチックショット
+        </p>
+	</a>
+      </div>
+    </div>
+
+    <div class="service-item reverse">
+      <img src="photos/T004.jpg" alt="Birthday Photography">
+      <div class="service-text">
+<a href="birthday.html">
+        <h3>Birthday & Celebration</h3>
+        <p>
+         誕生日や記念日など、大切な人と過ごす楽しいお祝いの時間を、写真としてしっかりと残します。
+自然な表情や、その場ならではの会場の雰囲気を大切にしながら、
+一瞬一瞬を丁寧に切り取り、思い出に残る写真を撮影します。
+
+あとから写真を見返したときに、その日の楽しい気持ちやあたたかな時間がよみがえり、
+何度でも見返したくなるような、特別な一日の記録をお届けします。
+        </p>
+        <p class="service-meta">
+          パーティー・ケーキカット・装飾・集合写真・サプライズ
+        </p>
+</a>
+      </div>
+    </div>
+
+    <div class="service-item">
+      <img src="images/graduation/G004.jpg" alt="Graduatione Photography">
+
+      <div class="service-text">
+<a href="school.html">
+        <h3>School & Graduation</h3>
+        <p>
+          学校生活や卒業式は、人生の中でも特に心に深く残る、大切な思い出の時間です。
+毎日の学校生活の中で生まれる何気ない笑顔や、友だち同士の友情、
+努力を重ねて成長していく姿、そして節目となる卒業式の感動の瞬間まで、
+一つひとつを大切にしながら丁寧に撮影します。
+
+写真を見返したときに、当時の気持ちや空気、
+仲間と過ごした時間の大切さが自然によみがえるような、
+これから先もずっと残していける、かけがえのない思い出の写真をお届けします。
+        </p>
+        <p class="service-meta">
+          卒業式・学校イベント・スポーツ・クラス写真
+        </p>
+</a>
+      </div>
+    </div>
+
+    <div class="service-item reverse">
+      <img src="images/corporate/cp10.jpg" alt="Corporate Photography">
+      <div class="service-text">
+<a href="corporate.html">
+        <h3>Corporate & Promotional</h3>
+        <p>
+          企業やブランドが持つ本来の魅力や価値を、正確に伝えることを大切にした撮影を行います。
+事業内容やサービスの特徴、働く人の想いが自然に伝わるよう、
+構図や光、雰囲気にこだわりながら丁寧に撮影します。
+
+Webサイトや広告、各種プロモーションに最適な、
+見る人に安心感や信頼感を与える写真を通して、
+企業やブランドのイメージ向上につながるビジュアルをご提供します。
+        <p class="service-meta">
+          商品撮影・企業イベント・オフィス・プロフィール
+        </p>
+</a>
+      </div>
+    </div>
+
+    <div class="service-item">
+      <img src="photos/chi.JPG" alt="Fashion Photography">
+      <div class="service-text">
+<a href="fashion.html">
+        <h3>Fashion / Model / Cosplay</h3>
+        <p>
+          コンセプトや世界観を大切にしながら、イメージに沿ったクリエイティブな撮影を行います。
+被写体が持つ個性や魅力を丁寧に引き出し、色合いや構図、雰囲気にもこだわりながら、
+見る人の心に残るビジュアルを制作します。
+
+広告やWeb、各種プロモーションなど、さまざまなシーンで活用できる、
+ブランドや作品の印象を強く伝える、完成度の高いクリエイティブ写真をご提供します。
+        </p>
+        <p class="service-meta">
+          ファッション・モデル・コスプレ・作品撮り
+        </p>
+</a>
+      </div>
+    </div>
+
+    <div class="service-item reverse">
+     <img src="images/sports/sp1.jpg" alt="Sports Photography">
+
+      <div class="service-text">
+
+<a href="sports.html">
+        <h3>Sports Photography</h3>
+        <p>
+          スポーツの試合や競技の中で生まれる、迫力ある決定的な瞬間や、
+勝利を目指して集中する選手一人ひとりの真剣な表情を逃さず撮影します。
+一瞬のスピードや力強い動き、会場に広がる緊張感や熱気、
+その場の空気感までも大切にしながらシャッターを切ります。
+
+写真を通して、競技の魅力や選手の努力、感動が伝わり、
+見る人がまるでその場にいるかのように感じられる、
+スピード感と臨場感あふれるスポーツ写真をご提供します。
+        </p>
+        <p class="service-meta">
+          試合撮影・アクション・選手ポートレート・チーム写真
+        </p>
+</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+    <!-- 写真家紹介セクション -->
+    <section id="photographers" class="section portfolio">
+
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">Our Photographers</div>
+                <h2 class="section-title">プロフェッショナル写真家</h2>
+                <div class="section-divider"></div>
+                <p class="section-description">
+                    経験豊富な6人の写真家があなたのニーズにお応えします
+                </p>
+            </div>
+            
+            <div class="photographers-grid">
+                <!-- 写真家1: HASAN -->
+                <div class="photographer-card" data-photographer="hasan">
+                    <div class="photographer-image">
+                        <img src="photos/solo_potrait.jpg" alt="HASAN">
+                        <div class="photographer-overlay">
+                            <button class="btn btn-outline view-portfolio" data-photographer="hasan"><a href="hasan.html" class="btn">作品を見る</button></a>
+                        </div>
+                    </div>
+                    <div class="photographer-info">
+                        <h3 class="photographer-name">HASAN</h3>
+                        <p class="photographer-specialty">School & Graduation</p>
+                        <div class="photographer-stats">
+                            <span class="stat">📷 120+ 作品</span>
+                            <span class="stat">⭐ 4.8 評価</span>
+                        </div>
+                        <p class="photographer-bio">
+                           学校生活や卒業式は、一生残る大切な思い出です。 生徒の笑顔や友情、成長の瞬間を丁寧に撮影します。
+                        </p>
+                        <button class="btn btn-primary btn-small book-photographer" data-photographer="hasan">予約する</button>
+                    </div>
+                </div>
+
+                <!-- 写真家2: KOUSAN -->
+                <div class="photographer-card" data-photographer="kou">
+                    <div class="photographer-image">
+                        <img src="photos/kousan.jpg" alt="KOU">
+                        <div class="photographer-overlay">
+                            <button class="btn btn-outline view-portfolio" data-photographer="kousan"><a href="kousan.html" class="btn">作品を見る</button></a>
+                        </div>
+                    </div>
+                    <div class="photographer-info">
+                        <h3 class="photographer-name">KOU</h3>
+                        <p class="photographer-specialty">Birthday & Celebration</p>
+                        <div class="photographer-stats">
+                            <span class="stat">📷 180+ 作品</span>
+                            <span class="stat">⭐ 4.7 評価</span>
+                        </div>
+                        <p class="photographer-bio">
+                            誕生日や記念日など、楽しいお祝いの時間を写真に残します。 自然な表情と会場の雰囲気を大切にし、 思い出として何度も見返したくなる写真を提供します。
+                        </p>
+                        <button class="btn btn-primary btn-small book-photographer" data-photographer="kousan">予約する</button>
+                    </div>
+                </div>
+
+                <!-- 写真家3: BISTA -->
+                <div class="photographer-card" data-photographer="bista">
+                    <div class="photographer-image">
+                        <img src="photos/h3.jpg" alt="BISTA">
+			<img src="photos/h3.jpg" alt="BISTA">
+			<img src="photos/h3.jpg" alt="BISTA">
+                        <div class="photographer-overlay">
+                            <button class="btn btn-outline view-portfolio" data-photographer="bista"><a href="bista.html" class="btn">作品を見る</button></a>
+                        </div>
+                    </div>
+                    <div class="photographer-info">
+                        <h3 class="photographer-name">BISTA</h3>
+                        <p class="photographer-specialty">Fashion / Model / Cosplay</p>
+                        <div class="photographer-stats">
+                            <span class="stat">📷 200+ 作品</span>
+                            <span class="stat">⭐ 4.9 評価</span>
+                        </div>
+                        <p class="photographer-bio">
+                            コンセプトと世界観を大切にしたクリエイティブ撮影。 個性を引き出し、印象に残るビジュアルを制作します。
+                        </p>
+                        <button class="btn btn-primary btn-small book-photographer" data-photographer="bista">予約する</button>
+                    </div>
+                </div>
+
+                <!-- 写真家4: SIWANI -->
+                <div class="photographer-card" data-photographer="SHIWANI">
+                    <div class="photographer-image">
+                        <img src="photos/shiwani.jpg" alt="SHIWANI">
+                        <div class="photographer-overlay">
+                            <button class="btn btn-outline view-portfolio" data-photographer="siwani"><a href="shiwani.html" class="btn">作品を見る</button></a>
+                        </div>
+                    </div>
+                    <div class="photographer-info">
+                        <h3 class="photographer-name">SHIWANI</h3>
+                        <p class="photographer-specialty">Corporate & Promotional</p>
+                        <div class="photographer-stats">
+                            <span class="stat">📷 160+ 作品</span>
+                            <span class="stat">⭐ 4.6 評価</span>
+                        </div>
+                        <p class="photographer-bio">
+                          企業やブランドの魅力を正確に伝える撮影を行います。 Webサイトや広告に最適な、信頼感のある写真を提供します。
+                        </p>
+                        <button class="btn btn-primary btn-small book-photographer" data-photographer="siwani">予約する</button>
+                    </div>
+                </div>
+
+                <!-- 写真家5: BIPIN -->
+                <div class="photographer-card" data-photographer="bipin">
+                    <div class="photographer-image">
+                        <img src="photos/bipin.jpg" alt="BIPIN">
+                        <div class="photographer-overlay">
+                            <button class="btn btn-outline view-portfolio" data-photographer="bipin"><a href="bipin.html" class="btn">作品を見る</button></a>
+                        </div>
+                    </div>
+                    <div class="photographer-info">
+                        <h3 class="photographer-name">BIPIN</h3>
+                        <p class="photographer-specialty">Wedding Photography</p>
+                        <div class="photographer-stats">
+                            <span class="stat">📷 140+ 作品</span>
+                            <span class="stat">⭐ 4.8 評価</span>
+                        </div>
+                        <p class="photographer-bio">
+                            結婚式は人生で最も特別な一日です。 新郎新婦の想い、家族の喜び、ゲストの笑顔など、 すべての大切な瞬間を自然で感情豊かに撮影します。
+                        </p>
+                        <button class="btn btn-primary btn-small book-photographer" data-photographer="bipin">予約する</button>
+                    </div>
+                </div>
+
+                <!-- 写真家6: AATAWARU -->
+                <div class="photographer-card" data-photographer="ATAUR">
+                    <div class="photographer-image">
+                        <img src="photos/solo_4.jpg" alt="ATAUR">
+                        <div class="photographer-overlay">
+                            <button class="btn btn-outline view-portfolio" data-photographer="aatawaru"><a href="ataur.html" class="btn">作品を見る</button></a>
+                        </div>
+                    </div>
+                    <div class="photographer-info">
+                        <h3 class="photographer-name">ATAUR</h3>
+                        <p class="photographer-specialty">Sports Photography</p>
+                        <div class="photographer-stats">
+                            <span class="stat">📷 170+ 作品</span>
+                            <span class="stat">⭐ 4.7 評価</span>
+                        </div>
+                        <p class="photographer-bio">
+                           スポーツの迫力ある瞬間や選手の集中した表情を逃さず撮影。 スピード感と臨場感を大切にしています。
+                        </p>
+                        <button class="btn btn-primary btn-small book-photographer" data-photographer="aatawaru">予約する</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+
+
+
+
+
+
+
+<section id="spots-section" class="spots-section">
+
+  <h1 class="spots-title">Hexa Photography のおすすめ撮影スポット</h1>
+
+  <div class="spots-grid">
+
+    <article class="spot-card">
+      <div class="spot-thumb" style="background-image:url('https://images.unsplash.com/photo-1549693578-d683be217e58?auto=format&fit=crop&w=1200&q=60');"></div>
+      <div class="spot-body">
+        <h2 class="spot-name">浅草寺・雷門</h2>
+        <div class="spot-area">東京都｜上野・浅草・秋葉原</div>
+        <a class="spot-link" href="https://www.google.com/maps/place/浅草寺" target="_blank">📍 Google Map</a>
+      </div>
+    </article>
+
+    <article class="spot-card">
+      <div class="spot-thumb" style="background-image:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=60');"></div>
+      <div class="spot-body">
+        <h2 class="spot-name">七里ヶ浜</h2>
+        <div class="spot-area">神奈川県｜鎌倉・湘南</div>
+        <a class="spot-link" href="https://www.google.com/maps/place/七里ヶ浜" target="_blank">📍 Google Map</a>
+      </div>
+    </article>
+
+    <article class="spot-card noimg">
+     <div class="spot-thumb" style="background-image:url('photos/img_3.webp');"></div>
+
+      <div class="spot-body">
+        <h2 class="spot-name">東京駅 丸の内駅前広場</h2>
+        <div class="spot-area">東京都｜丸の内</div>
+        <a class="spot-link" href="https://www.google.com/maps/place/東京駅" target="_blank">📍 Google Map</a>
+      </div>
+    </article>
+
+    <article class="spot-card">
+      <div class="spot-thumb" style="background-image:url('https://images.unsplash.com/photo-1508057198894-247b23fe5ade?auto=format&fit=crop&w=1200&q=60');"></div>
+      <div class="spot-body">
+        <h2 class="spot-name">渋谷スクランブル交差点</h2>
+        <div class="spot-area">東京都｜渋谷・原宿</div>
+        <a class="spot-link" href="https://www.google.com/maps/place/渋谷スクランブル交差点" target="_blank">📍 Google Map</a>
+      </div>
+    </article>
+
+    <article class="spot-card">
+      <div class="spot-thumb" style="background-image:url('https://images.unsplash.com/photo-1508214751196-bcfd4ca60f91?auto=format&fit=crop&w=1200&q=60');"></div>
+      <div class="spot-body">
+        <h2 class="spot-name">お台場海浜公園</h2>
+        <div class="spot-area">東京都｜お台場</div>
+        <a class="spot-link" href="https://www.google.com/maps/place/お台場海浜公園" target="_blank">📍 Google Map</a>
+      </div>
+    </article>
+
+  </div>
+<!-- Photography プランセクション -->
+<section id="photography-plans" class="section photography-plans">
+    <div class="container">
+        <div class="section-header">
+            <div class="section-badge">Photography Service</div>
+            <h2 class="section-title">お店出来るプラン</h2>
+            <div class="section-divider"></div>
+            <p class="section-description">
+                プロのフォトグラファーによる多彩な撮影プランをご用意しています
+            </p>
+        </div>
+
+        <div class="pricing-table-container">
+            <div class="pricing-category">
+                <h3 class="pricing-category-title">撮影プラン一覧</h3>
+                <div class="pricing-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th width="60%">プラン名</th>
+                                <th width="40%">料金</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="plan-name">ベーシック撮影プラン（30分）</td>
+                                <td class="price">¥5,000（税込）</td>
+                            </tr>
+                            <tr>
+                                <td class="plan-name">スタンダード撮影プラン（1時間）</td>
+                                <td class="price">¥8,000（税込）</td>
+                            </tr>
+                            <tr>
+                                <td class="plan-name">プレミアム撮影プラン（2時間）</td>
+                                <td class="price">¥15,000（税込）</td>
+                            </tr>
+                            <tr>
+                                <td class="plan-name">ポートフォリオ・プロフィール撮影</td>
+                                <td class="price">¥7,000（税込）</td>
+                            </tr>
+                            <tr>
+                                <td class="plan-name">ファミリー撮影プラン</td>
+                                <td class="price">¥10,000（税込）</td>
+                            </tr>
+                            <tr>
+                                <td class="plan-name">ウェディング前撮りプラン</td>
+                                <td class="price">¥30,000（税込）〜</td>
+                            </tr>
+                            <tr>
+                                <td class="plan-name">イベント撮影プラン</td>
+                                <td class="price">¥20,000（税込）〜</td>
+                            </tr>
+                            <tr>
+                                <td class="plan-name">商品撮影プラン（EC・広告）</td>
+                                <td class="price">¥12,000（税込）〜</td>
+                            </tr>
+                            <tr>
+                                <td class="plan-name">SNS向け撮影プラン</td>
+                                <td class="price">¥6,000（税込）</td>
+                            </tr>
+                            <tr>
+                                <td class="plan-name">法人向け年間契約プラン</td>
+                                <td class="price">要相談</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="pricing-note">
+                <p><strong>ご案内</strong></p>
+                <p>※ 撮影内容・時間はご相談可能です。</p>
+                <p>※ 表示価格はすべて税込みです。</p>
+                <p>※ 出張撮影の場合、別途交通費がかかる場合があります。</p>
+            </div>
+        </div>
+    </div>
+</section>    <!-- 予約セクション -->
+
+</section>
+    <!-- 予約セクション -->
+    <section id="booking" class="section booking">
+        <div class="container">
+            <div class="booking-content">
+                <div class="section-header">
+                    <div class="section-badge">Book a Session</div>
+                    <h2 class="section-title">撮影予約</h2>
+                    <div class="section-divider"></div>
+                    <p class="section-description">
+                        お好きな写真家を選んで、簡単に予約できます
+                    </p>
+                </div>
+
+                <div class="booking-form-container">
+                    <form class="booking-form">
+                        <div class="form-group">
+                            <label for="selected-photographer" class="form-label">写真家を選択 *</label>
+                            <select id="selected-photographer" class="form-select" required>
+                                <option value="">選択してください</option>
+                                <option value="HASAN">HASAN -School & Graduation</option>
+                                <option value="KOUSAN">KOU - Birthday & Celebration</option>
+                                <option value="BISTA">BISTA - Fashion / Model / Cosplay</option>
+                                <option value="SHIWANI">SIWANI - Corporate & Promotional</option>
+                                <option value="BIPIN">BIPIN - Wedding Photography</option>
+                                <option value="ATAUR">ATAUR - Sports Photography</option>
+                            </select>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="booking-name" class="form-label">お名前 *</label>
+                                <input type="text" id="booking-name" class="form-input" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="booking-email" class="form-label">メールアドレス *</label>
+                                <input type="email" id="booking-email" class="form-input" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="booking-phone" class="form-label">電話番号 *</label>
+                                <input type="tel" id="booking-phone" class="form-input" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="booking-service" class="form-label">サービス種類 *</label>
+                                <select id="booking-service" class="form-select" required>
+                                    <option value="">選択してください</option>
+                                    <option value="School & Graduation</option>
+                                    <option value="portrait">Birthday & Celebration</option>
+                                    <option value="event">Fashion / Model / Cosplay</option>
+                                    <option value="commercial">Corporate & Promotional/option>
+                                    <option value="landscape">Wedding Photography</option>
+                                    <option value="food">Sports Photography</option>
+                                    
+                                    <option value="other">その他</option>
+                                </select>
+                            </div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="booking-date" class="form-label">希望日 *</label>
+                                <input type="date" id="booking-date" class="form-input" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="booking-time" class="form-label">希望時間</label>
+                                <input type="time" id="booking-time" class="form-input">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="booking-location" class="form-label">撮影場所</label>
+                            <input type="text" id="booking-location" class="form-input" placeholder="撮影希望の場所">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="booking-budget" class="form-label">ご予算</label>
+                            <select id="booking-budget" class="form-select">
+                                <option value="">選択してください</option>
+                                <option value="〜10,000円">〜20,000円</option>
+                                <option value="20,000〜30,000円">20,000〜30,000円</option>
+                                <option value="30,000〜40,000円">30,000〜40,000円</option>
+                                <option value="50,000円以上">50,000円以上</option>
+                                <option value="相談したい">相談したい</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="booking-message" class="form-label">ご要望・メッセージ</label>
+                            <textarea id="booking-message" class="form-textarea" rows="4" placeholder="撮影の詳細やご希望などをお書きください"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-full">予約リクエストを送信 →</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- フッター -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <div class="logo-icon"><i class="fas fa-camera"></i></div>
+                        <span class="logo-text">HEXA Photography</span>
+                    </div>
+                    <p class="footer-description">
+                        プロフェッショナルな写真家と<br>
+                        お客様をつなぐプラットフォーム
+                    </p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">写真家</h3>
+                    <div class="footer-links">
+                        <a href="#photographers">HASAN</a>
+                        <a href="#photographers">KOU</a>
+                        <a href="#photographers">BISTA</a>
+                        <a href="#photographers">SHIWANI</a>
+                        <a href="#photographers">BIPIN</a>
+                        <a href="#photographers">ATAUR</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">サービス</h3>
+                    <div class="footer-links">
+                        <a href="#portfolio">作品集</a>
+                        <a href="#booking">予約</a>
+                        <a href="#contact">お問い合わせ</a>
+                        
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3 class="footer-title">お問い合わせ</h3>
+                    <div class="footer-contacts">
+                        <p>info@hexaphoto.com</p>
+                        <p>080-6127-9541</p>
+                        <p>神奈川県横浜市保土ケ谷区星川</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 HEXA Photography. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

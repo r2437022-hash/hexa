@@ -1,0 +1,182 @@
+/* ===== Premium Photography Section ===== */
+.photography-plans {
+    background:
+        radial-gradient(circle at top left, #1e3a8a, transparent 40%),
+        radial-gradient(circle at bottom right, #6d28d9, transparent 40%),
+        linear-gradient(180deg, #020617, #020617);
+    color: #f8fafc;
+    padding: 120px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Container */
+.photography-plans .container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 20px;
+}
+
+/* Header */
+.section-header {
+    text-align: center;
+    margin-bottom: 70px;
+}
+
+.section-badge {
+    display: inline-block;
+    padding: 8px 20px;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #38bdf8, #a78bfa, #f472b6);
+    color: #020617;
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+
+.section-title {
+    font-size: 42px;
+    font-weight: 800;
+    background: linear-gradient(90deg, #e0f2fe, #ddd6fe, #fce7f3);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.section-divider {
+    width: 90px;
+    height: 4px;
+    margin: 24px auto;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #38bdf8, #a78bfa);
+}
+
+.section-description {
+    color: #cbd5f5;
+    font-size: 17px;
+}
+
+/* Glass Card */
+.pricing-table-container {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 28px;
+    padding: 50px;
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow:
+        0 40px 80px rgba(0, 0, 0, 0.6),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+    animation: fadeUp 1.2s ease;
+}
+
+/* Category */
+.pricing-category {
+    margin-bottom: 50px;
+}
+
+.pricing-category-title {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: #e0e7ff;
+}
+
+/* Table */
+.pricing-table table {
+    width: 100%;
+    border-collapse: collapse;
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+.pricing-table thead {
+    background: linear-gradient(90deg, #1e293b, #020617);
+}
+
+.pricing-table th {
+    padding: 18px;
+    font-size: 14px;
+    color: #a5b4fc;
+    text-transform: uppercase;
+}
+
+.pricing-table td {
+    padding: 20px 18px;
+    font-size: 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.pricing-table tbody tr {
+    transition: all 0.4s ease;
+}
+
+.pricing-table tbody tr:hover {
+    background: linear-gradient(
+        90deg,
+        rgba(56, 189, 248, 0.15),
+        rgba(167, 139, 250, 0.15),
+        rgba(244, 114, 182, 0.15)
+    );
+    transform: translateY(-3px) scale(1.01);
+}
+
+.plan-name {
+    font-weight: 600;
+    color: #f8fafc;
+}
+
+.price {
+    font-weight: 800;
+    font-size: 17px;
+    background: linear-gradient(90deg, #38bdf8, #a78bfa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Note */
+.pricing-note {
+    margin-top: 40px;
+    padding: 26px;
+    border-radius: 16px;
+    background: linear-gradient(
+        135deg,
+        rgba(56, 189, 248, 0.15),
+        rgba(167, 139, 250, 0.15)
+    );
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.pricing-note p {
+    font-size: 14px;
+    color: #e0e7ff;
+    margin-bottom: 6px;
+}
+
+/* Animation */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .section-title {
+        font-size: 30px;
+    }
+
+    .pricing-table-container {
+        padding: 28px;
+    }
+
+    .pricing-table th,
+    .pricing-table td {
+        padding: 14px;
+        font-size: 14px;
+    }
+}

@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HASAN | HEXA Photography</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0b0b0b;
+      color: #fff;
+      line-height: 1.7;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ===== HEADER (MAIN PAGE MATCH) ===== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      color: #111;
+    }
+
+    .logo img {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+    }
+
+    nav {
+      display: flex;
+      gap: 24px;
+      font-size: 14px;
+    }
+
+    nav a {
+      color: #444;
+    }
+
+    nav a:hover {
+      color: #6C63FF;
+    }
+
+    /* ===== HERO ===== */
+    .profile-hero {
+      padding: 120px 0;
+      background: #0b0b0b;
+    }
+
+    .profile-hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 70px;
+      align-items: center;
+    }
+
+    .profile-tag {
+      font-size: 12px;
+      letter-spacing: 2px;
+      color: #aaa;
+      margin-bottom: 16px;
+      display: inline-block;
+    }
+
+    .profile-text h1 {
+      font-size: 52px;
+      margin-bottom: 22px;
+      color: #ffffff;
+    }
+
+    .profile-text p {
+      font-size: 17px;
+      color: #dddddd;
+      max-width: 520px;
+      margin-bottom: 36px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 28px;
+      border-radius: 30px;
+      font-size: 14px;
+      background: linear-gradient(135deg, #6C63FF, #554fd8);
+      color: #fff;
+    }
+
+    .profile-image {
+      background: #111;
+      border-radius: 20px;
+      padding: 20px;
+    }
+
+    .profile-image img {
+      width: 100%;
+      height: 420px;
+      object-fit: contain; /* FULL IMAGE */
+    }
+
+    /* ===== SECTION ===== */
+    section {
+      padding: 100px 0;
+    }
+
+    .section-title {
+      font-size: 26px;
+      margin-bottom: 36px;
+    }
+
+    .about-text {
+      max-width: 720px;
+      color: #ccc;
+      font-size: 16px;
+    }
+
+    /* ===== GALLERY ===== */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 24px;
+    }
+
+    .gallery img {
+      border-radius: 16px;
+      background: #1a1a1a;
+      object-fit: cover;
+      transition: transform .4s ease;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.03);
+    }
+
+    .gallery img:nth-child(1){grid-column:span 5;height:520px;}
+    .gallery img:nth-child(2){grid-column:span 4;height:420px;}
+    .gallery img:nth-child(3){grid-column:span 3;height:420px;}
+    .gallery img:nth-child(4){grid-column:span 4;height:480px;}
+    .gallery img:nth-child(5){grid-column:span 4;height:480px;}
+    .gallery img:nth-child(6){grid-column:span 4;height:480px;}
+
+    /* ===== PRICING ===== */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 32px;
+    }
+
+    .price-card {
+      background: #111;
+      border-radius: 18px;
+      padding: 36px;
+      border: 1px solid #222;
+    }
+
+    .price-card.featured {
+      border-color: #6C63FF;
+    }
+
+    .price-card h3 {
+      margin-bottom: 12px;
+    }
+
+    .price {
+      font-size: 28px;
+      margin-bottom: 18px;
+    }
+
+    .price span {
+      font-size: 14px;
+      color: #aaa;
+    }
+
+    .price-card ul {
+      list-style: none;
+      font-size: 14px;
+      color: #ccc;
+      line-height: 1.8;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      border-top: 1px solid #222;
+      padding: 40px 0;
+      color: #999;
+      font-size: 14px;
+    }
+
+    footer span {
+      color: #fff;
+    }
+
+    /* ===== MOBILE ===== */
+    @media (max-width: 900px) {
+      .profile-hero-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .profile-text h1 {
+        font-size: 40px;
+      }
+
+      .profile-image img {
+        height: 320px;
+      }
+
+      .gallery {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .gallery img {
+        grid-column: span 1 !important;
+        height: 260px !important;
+      }
+
+      nav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="container header-inner">
+    <a href="index.html" class="logo">
+      <img src="photos/fiki.png" alt="HEXA">
+      <span>HEXA Photography</span>
+    </a>
+    <nav>
+      <a href="index.html">ホーム</a>
+      <a href="index.html#photographers">写真家</a>
+      <a href="index.html#booking">予約</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="profile-hero">
+  <div class="container profile-hero-grid">
+    <div class="profile-text">
+      <span class="profile-tag">HEXA Photography</span>
+      <h1>BISTA</h1>
+      <p>
+        Fashion / Model / Cosplay Photography 専門フォトグラファー。  
+     私はファッション、モデル、コスプレ撮影を中心に活動しているフォトグラファーです。
+個人モデル、コスプレイヤー、ブランド向けの撮影など、さまざまなスタイルに対応しています。
+
+被写体の個性や世界観を大切にし、衣装やポーズ、表情の魅力が伝わる撮影を心がけています。
+撮影前にイメージやテーマを相談しながら、一緒に作品を作り上げていきます。
+
+初めて撮影する方でも安心できるよう、リラックスした雰囲気を大切にしています。
+「なりたい自分」を写真で表現できるよう、心を込めて撮影いたします。
+
+
+      </p>
+      <a href="index.html#booking" class="btn">撮影を予約する →</a>
+    </div>
+
+    <div class="profile-image">
+      <img src="images/bista.jpg" alt="BISTA portrait">
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section>
+  <div class="container">
+    <h2 class="section-title">About the Work</h2>
+    <p class="about-text">
+      ファッション、モデル、コスプレ撮影には、創造的かつ芸術的なスキルが必要です。私たちのフォトグラファーは、ライティング、ポージング、コンセプトの可視化に熟練しています。モデル撮影、ファッションキャンペーン、コスプレイベントをスタイリッシュかつ芸術的に撮影します。すべての写真は独占的で記憶に残るものになります。モデルの自然な美しさを際立たせながら、コンセプトの一貫性を保つように撮影します。
+サービス内容：ファッション撮影、モデルポートフォリオ、コスプレ撮影、コンセプト撮影、クリエイティブライティング、スタイリストとのコラボレーション。
+
+    </p>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section>
+  <div class="container">
+    <h2 class="section-title">Selected Works</h2>
+    <div class="gallery">
+      <img src="images/p37.jpg">
+      <img src="images/p52.jpg">
+      <img src="images/p53.jpg">
+      <img src="images/p29.jpg">
+      <img src="images/p33.jpg">
+      <img src="images/p34.jpg">
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section>
+  <div class="container">
+    <h2 class="section-title">Pricing</h2>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <h3>Basic</h3>
+        <p class="price">¥8,000 <span>/ hour</span></p>
+        <ul>
+          <li>1 hour shoot</li>
+          <li>10 edited photos</li>
+        </ul>
+      </div>
+
+      <div class="price-card featured">
+        <h3>Standard</h3>
+        <p class="price">¥12,000 <span>/ hour</span></p>
+        <ul>
+          <li>1–2 hours</li>
+          <li>20 edited photos</li>
+        </ul>
+      </div>
+
+      <div class="price-card">
+        <h3>Premium</h3>
+        <p class="price">¥18,000 <span>/ hour</span></p>
+        <ul>
+          <li>Up to 3 hours</li>
+          <li>30+ edited photos</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    © 2026 <span>HEXA Photography</span> · Solo & Portrait Division
+  </div>
+</footer>
+
+</body>
+</html>

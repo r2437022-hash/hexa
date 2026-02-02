@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nana - Photographer | fiki.fpg</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        body {
+            background-color: #f9f7f4;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #eaeaea;
+        }
+        .header h1 {
+            font-size: 2.8rem;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+        .header .logo {
+            font-family: 'Arial Rounded MT Bold', 'Arial', sans-serif;
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        .header p {
+            font-size: 1.1rem;
+            color: #7f8c8d;
+            font-style: italic;
+            margin-top: 5px;
+        }
+        .profile-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        .photo-section {
+            flex: 1;
+            min-width: 350px;
+        }
+        .main-photo {
+            width: 100%;
+            height: 500px;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            background-color: #ddd;
+        }
+        .main-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .main-photo img:hover {
+            transform: scale(1.03);
+        }
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+        .gallery-item {
+            height: 120px;
+            border-radius: 10px;
+            overflow: hidden;
+            background-color: #eee;
+            cursor: pointer;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        .gallery-item img:hover {
+            transform: scale(1.1);
+        }
+        .info-section {
+            flex: 2;
+            min-width: 350px;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+        .greeting {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            border-left: 5px solid #e74c3c;
+        }
+        .greeting h2 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .greeting h2 i {
+            color: #e74c3c;
+        }
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        .detail-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            transition: transform 0.3s ease;
+        }
+        .detail-card:hover {
+            transform: translateY(-5px);
+        }
+        .detail-card h3 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .detail-card p {
+            color: #555;
+            font-size: 1rem;
+        }
+        .language-tag {
+            display: inline-block;
+            background: #e74c3c;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+        .status-active {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #27ae60;
+            font-weight: 600;
+        }
+        .status-active::before {
+            content: '';
+            width: 10px;
+            height: 10px;
+            background: #27ae60;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        .footer-note {
+            text-align: center;
+            margin-top: 40px;
+            padding: 25px;
+            background: #2c3e50;
+            color: white;
+            border-radius: 15px;
+        }
+        .footer-note h3 {
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        .contact-button {
+            display: inline-block;
+            background: #e74c3c;
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+            border: 2px solid #e74c3c;
+        }
+        .contact-button:hover {
+            background: transparent;
+            color: #e74c3c;
+        }
+        
+        /* 写真の仮表示用スタイル */
+        .photo-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+            color: #555;
+            text-align: center;
+            padding: 20px;
+        }
+        .photo-placeholder i {
+            font-size: 3rem;
+            color: #e74c3c;
+            margin-bottom: 15px;
+        }
+        
+        /* fiki.fpg ロゴスタイル */
+        .fiki-logo {
+            font-family: 'Courier New', monospace;
+            font-size: 3rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #e74c3c, #3498db);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 10px;
+        }
+        
+        .tagline {
+            font-size: 1.1rem;
+            color: #7f8c8d;
+            font-style: italic;
+            letter-spacing: 0.5px;
+        }
+        
+        @media (max-width: 768px) {
+            .profile-container {
+                flex-direction: column;
+            }
+            .header h1 {
+                font-size: 2.2rem;
+            }
+            .fiki-logo {
+                font-size: 2.5rem;
+            }
+            .photo-gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .fiki-logo {
+                font-size: 2rem;
+            }
+            .tagline {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="fiki-logo">fiki.fpg</div>
+        <p class="tagline">Professional photographers for your precious moments</p>
+    </div>
+
+    <div class="profile-container">
+        <div class="photo-section">
+            <div class="main-photo">
+                <!-- メイン写真をここに配置 -->
+                <!-- <img src="nana-main.jpg" alt="Nana - Professional Photographer at fiki.fpg"> -->
+                <div class="photo-placeholder">
+                    <i class="fas fa-user-circle"></i>
+                    <h3>Nana's Profile Photo</h3>
+                    <p>Professional Photographer at fiki.fpg</p>
+                    <p style="font-size: 0.9rem; margin-top: 10px;">Upload file to: <code>nana-main.jpg</code></p>
+                </div>
+            </div>
+            
+            <div class="photo-gallery">
+                <!-- ギャラリー写真1 -->
+                <div class="gallery-item">
+                    <!-- <img src="nana-gallery1.jpg" alt="Nana's Work - Mt. Fuji Photography"> -->
+                    <div class="photo-placeholder" style="background: linear-gradient(135deg, #f6d365 0%, #fda085 100%);">
+                        <i class="fas fa-mountain"></i>
+                        <p>Mt. Fuji Session</p>
+                    </div>
+                </div>
+                <!-- ギャラリー写真2 -->
+                <div class="gallery-item">
+                    <!-- <img src="nana-gallery2.jpg" alt="Nana's Work - Wedding Photography"> -->
+                    <div class="photo-placeholder" style="background: linear-gradient(135deg, #fbc2eb 0%, #a6c1ee 100%);">
+                        <i class="fas fa-heart"></i>
+                        <p>Wedding Special</p>
+                    </div>
+                </div>
+                <!-- ギャラリー写真3 -->
+                <div class="gallery-item">
+                    <!-- <img src="nana-gallery3.jpg" alt="Nana's Work - Japanese Culture"> -->
+                    <div class="photo-placeholder" style="background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%);">
+                        <i class="fas fa-landmark"></i>
+                        <p>Cultural Shots</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="info-section">
+            <div class="greeting">
+                <h2><i class="fas fa-hand-sparkles"></i> Meet Nana from fiki.fpg</h2>
+                <p>Thank you for visiting my page! Hi! Thank you for choosing fiki.fpg. Please feel free to call me "Nana". I hope to leave wonderful photos and memories with all of you. I'm looking forward to hearing from you. Thanks!</p>
+            </div>
+            
+            <div class="details-grid">
+                <div class="detail-card">
+                    <h3><i class="fas fa-map-marker-alt"></i> Based In</h3>
+                    <p>Mt. Fuji Area</p>
+                </div>
+                
+                <div class="detail-card">
+                    <h3><i class="fas fa-check-circle"></i> Available At</h3>
+                    <p>Mt. Fuji & Surrounding Areas</p>
+                </div>
+                
+                <div class="detail-card">
+                    <h3><i class="fas fa-heart"></i> Favorite Scene</h3>
+                    <p>Wedding Photography</p>
+                </div>
+                
+                <div class="detail-card">
+                    <h3><i class="fas fa-language"></i> Available Languages</h3>
+                    <p>English (Beginner)</p>
+                    <span class="language-tag">Communication Available</span>
+                </div>
+                
+                <div class="detail-card">
+                    <h3><i class="fas fa-user-circle"></i> Status</h3>
+                    <p class="status-active">Active & Accepting Bookings</p>
+                </div>
+                
+                <div class="detail-card">
+                    <h3><i class="fas fa-images"></i> Portfolio</h3>
+                    <p>3+ More Properties/Styles Available</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer-note">
+        <h3>Ready to Create Memories with Nana?</h3>
+        <p>Nana from fiki.fpg specializes in capturing the beauty of Mt. Fuji area and creating lasting memories, especially for weddings. With English support available, international clients are warmly welcome.</p>
+        <a href="mailto:booking@fiki.fpg.com?subject=Booking Inquiry for Nana from fiki.fpg" class="contact-button">
+            <i class="fas fa-envelope"></i> Book Nana Now
+        </a>
+        <p style="margin-top: 15px; font-size: 0.9rem; opacity: 0.9;">
+            <i class="fas fa-camera"></i> Professional Photography by fiki.fpg
+        </p>
+    </div>
+
+    <script>
+        // 写真をクリックしたときに拡大表示する簡単な機能
+        document.addEventListener('DOMContentLoaded', function() {
+            const galleryItems = document.querySelectorAll('.gallery-item');
+            
+            galleryItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    const img = this.querySelector('img');
+                    if (img && img.src) {
+                        // 実際の写真があれば、ここで拡大表示機能を実装
+                        alert('Photo gallery view would open here with actual photos.');
+                    } else {
+                        alert('Sample photo clicked. Replace with actual Nana\'s work photos from fiki.fpg portfolio.');
+                    }
+                });
+            });
+            
+            // コンタクトボタンのクリック確認
+            document.querySelector('.contact-button').addEventListener('click', function(e) {
+                console.log('Contact button clicked - fiki.fpg booking system initiated');
+            });
+            
+            // fiki.fpg ロゴにホバー効果
+            const logo = document.querySelector('.fiki-logo');
+            logo.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.05)';
+                this.style.transition = 'transform 0.3s ease';
+            });
+            logo.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
